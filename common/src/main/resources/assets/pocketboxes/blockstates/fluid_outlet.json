@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "pocketboxes:block/fluid_outlet"
+    }
+  }
+}

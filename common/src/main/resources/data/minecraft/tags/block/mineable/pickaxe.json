@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "pocketboxes:pocket_box_wall",
+    "pocketboxes:hard_pocket_box_wall",
+    "pocketboxes:item_outlet",
+    "pocketboxes:fluid_outlet",
+    "pocketboxes:energy_outlet",
+    "pocketboxes:iron_pocket_box",
+    "pocketboxes:gold_pocket_box",
+    "pocketboxes:diamond_pocket_box",
+    "pocketboxes:netherite_pocket_box"
+  ]
+}

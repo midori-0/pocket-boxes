@@ -1,0 +1,16 @@
+plugins {
+    id 'net.neoforged.moddev' version '2.0.148'
+}
+neoForge {
+    version = '21.1.265'
+    runs {
+        client { client() }
+        server {
+            server()
+            programArgument '--nogui'
+        }
+    }
+    mods {
+        pocketboxes { sourceSet sourceSets.main }
+    }
+}

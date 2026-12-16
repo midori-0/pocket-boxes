@@ -1,0 +1,20 @@
+{
+  "block.pocketboxes.pocket_box_wall": "Pocket Box Wall",
+  "block.pocketboxes.hard_pocket_box_wall": "Hard Pocket Box Wall",
+  "block.pocketboxes.item_outlet": "Item Outlet",
+  "block.pocketboxes.fluid_outlet": "Fluid Outlet",
+  "block.pocketboxes.energy_outlet": "Energy Outlet",
+  "block.pocketboxes.iron_pocket_box": "Iron Pocket Box",
+  "block.pocketboxes.gold_pocket_box": "Gold Pocket Box",
+  "block.pocketboxes.diamond_pocket_box": "Diamond Pocket Box",
+  "block.pocketboxes.netherite_pocket_box": "Netherite Pocket Box",
+  "direction.pocketboxes.north": "North",
+  "direction.pocketboxes.east": "East",
+  "direction.pocketboxes.south": "South",
+  "direction.pocketboxes.west": "West",
+  "direction.pocketboxes.up": "Up",
+  "direction.pocketboxes.down": "Down",
+  "message.pocketboxes.unavailable": "The pocket dimension is unavailable.",
+  "message.pocketboxes.blocked": "Clear a two-block-high space inside the box to enter.",
+  "message.pocketboxes.output": "Output face • %s"
+}

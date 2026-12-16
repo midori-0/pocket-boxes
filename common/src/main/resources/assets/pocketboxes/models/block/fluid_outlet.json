@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "pocketboxes:block/fluid_outlet"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "ingredient": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "minecraft:iron_ingot"
+          }
+        ]
+      }
+    },
+    "crafted": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipe": "pocketboxes:pocket_box_wall"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "ingredient",
+      "crafted"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "pocketboxes:pocket_box_wall"
+    ]
+  }
+}

@@ -1,0 +1,28 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "All Rights Reserved"
+issueTrackerURL = "https://github.com/midori-0/pocket-boxes/issues"
+
+[[mods]]
+modId = "pocketboxes"
+version = "${version}"
+displayName = "Pocket Boxes"
+description = "Build inside a block and send items, fluids and energy back through its faces."
+
+[[mixins]]
+config = "pocketboxes.mixins.json"
+
+[[mixins]]
+config = "pocketboxes.neo.mixins.json"
+
+[[dependencies.pocketboxes]]
+modId = "minecraft"
+type = "required"
+versionRange = "[1.21.1]"
+side = "BOTH"
+
+[[dependencies.pocketboxes]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1.172,21.2)"
+side = "BOTH"

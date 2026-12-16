@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "id": "pocketboxes",
+  "version": "${version}",
+  "name": "Pocket Boxes",
+  "description": "Build inside a block and send items, fluids and energy back through its faces.",
+  "environment": "*",
+  "entrypoints": { "main": ["dev.pocketboxes.fabric.FabricMod"] },
+  "mixins": ["pocketboxes.mixins.json"],
+  "contact": { "sources": "https://github.com/midori-0/pocket-boxes" },
+  "depends": {
+    "java": ">=21",
+    "minecraft": "1.21.1",
+    "fabricloader": ">=0.16.14",
+    "fabric-api": "*",
+    "team_reborn_energy": ">=4.1.0"
+  }
+}

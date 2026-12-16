@@ -1,0 +1,41 @@
+plugins {
+    id 'base'
+}
+
+subprojects {
+    apply plugin: 'java'
+    group = 'dev.pocketboxes'
+    version = "${minecraft_version}-${mod_version}"
+    base.archivesName = "pocket-boxes-${project.name}"
+    java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+    sourceSets.main {
+        java.srcDir rootProject.file('common/src/main/java')
+        resources.srcDir rootProject.file('common/src/main/resources')
+    }
+    tasks.withType(JavaCompile).configureEach {
+        options.encoding = 'UTF-8'
+        options.release = 21
+    }
+    processResources {
+        inputs.property 'version', mod_version
+        filesMatching(['fabric.mod.json', 'META-INF/neoforge.mods.toml']) {
+            expand(version: mod_version)
+        }
+    }
+}
+
+// Only the explicit smoke profile includes the dedicated-server test fixture.
+if (providers.gradleProperty('smoke').isPresent()) {
+    subprojects {
+        sourceSets.main.java {
+            srcDir rootProject.file('common/src/smoke/java')
+            srcDir 'src/smoke/java'
+        }
+        processResources {
+            inputs.property 'smoke', true
+            filesMatching('pocketboxes.mixins.json') {
+                filter { line -> line.replace('"WorldRandom"', '"WorldRandom", "SmokeMixin"') }
+            }
+        }
+    }
+}

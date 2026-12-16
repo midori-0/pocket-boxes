@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "pocketboxes:block/item_outlet"
+    }
+  }
+}

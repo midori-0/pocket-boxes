@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "ingredient": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": "pocketboxes:pocket_box_wall"
+          }
+        ]
+      }
+    },
+    "crafted": {
+      "trigger": "minecraft:recipe_unlocked",
+      "conditions": {
+        "recipe": "pocketboxes:fluid_outlet"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "ingredient",
+      "crafted"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "pocketboxes:fluid_outlet"
+    ]
+  }
+}
