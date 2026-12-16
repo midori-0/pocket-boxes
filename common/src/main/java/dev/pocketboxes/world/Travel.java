@@ -21,6 +21,7 @@ public final class Travel {
             return;
         }
         Room room = new Room(box.bind(), box.tier());
+        ReturnPoint entry = ReturnPoint.capture(player, room);
         worker.execute(() -> {
             room.prepare(worker.level());
             BlockPos target = room.entrance(worker.level());
@@ -31,6 +32,9 @@ public final class Travel {
                     player.displayClientMessage(Component.translatable("message.pocketboxes.blocked"), true);
                 } else {
                     teleport(player, worker.level(), target);
+                    if (player.serverLevel() == worker.level()) {
+                        ((ReturnPoint.Access) player).pocketboxes$setReturnPoint(entry);
+                    }
                 }
             });
         });
@@ -41,6 +45,9 @@ public final class Travel {
         if (worker == null || player.serverLevel() != worker.level()) return;
         worker.transfer(() -> {
             if (player.serverLevel() != worker.level() || !player.isAlive()) return;
+            ReturnPoint entry = ((ReturnPoint.Access) player).pocketboxes$returnPoint();
+            if (entry != null && entry.restore(player)) return;
+
             var server = worker.level().getServer();
             GlobalPos address = RoomDirectory.get(server).exterior(Room.at(player.blockPosition()));
             if (address != null) {

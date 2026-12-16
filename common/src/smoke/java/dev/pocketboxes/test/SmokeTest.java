@@ -1,18 +1,26 @@
 package dev.pocketboxes.test;
 
+import com.mojang.authlib.GameProfile;
 import dev.pocketboxes.PocketBoxes;
 import dev.pocketboxes.block.BoxEntity;
 import dev.pocketboxes.block.OutletEntity;
 import dev.pocketboxes.block.Tier;
+import dev.pocketboxes.client.WallConnections;
 import dev.pocketboxes.sim.PocketWorker;
+import dev.pocketboxes.world.ReturnPoint;
 import dev.pocketboxes.world.Room;
 import dev.pocketboxes.world.RoomDirectory;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ClientInformation;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Container;
 import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -22,9 +30,11 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.TickingBlockEntity;
 import net.minecraft.world.level.storage.LevelResource;
+import net.minecraft.world.phys.Vec3;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.UUID;
 import java.util.concurrent.atomic.AtomicInteger;
 
 /** Run with -Psmoke in a disposable flat world named pocketboxes-smoke. */
@@ -44,6 +54,8 @@ public final class SmokeTest {
             require(worker != null && !worker.isWorker(), "missing worker");
             box = level.getSharedSpawnPos().atY(100);
             start = tick;
+            creativeTab(level);
+            returnPoints(level, worker);
             recipes(level);
             verifyReload(level, worker);
             setup(level, worker);
@@ -59,10 +71,41 @@ public final class SmokeTest {
         }
         if (released && chest.getItem(1).getCount() == 9 && TestPorts.received(level, box)) {
             require(independentTicks >= 5, "main thread stalled with pocket thread");
-            System.out.println("POCKET BOXES PASS: recipes, four shells, hopper, partial insertion, save, fluid, energy, "
+            System.out.println("POCKET BOXES PASS: creative tab, return points, connected walls, recipes, four shells, hopper, partial insertion, save, fluid, energy, "
                     + independentTicks + " independent main ticks");
             server.halt(false);
         }
+    }
+
+    private static void creativeTab(ServerLevel level) {
+        CreativeModeTab tab = BuiltInRegistries.CREATIVE_MODE_TAB.get(PocketBoxes.id("main"));
+        require(tab != null && tab.getIconItem().is(PocketBoxes.ITEMS.get("diamond_pocket_box")), "creative tab icon");
+        tab.buildContents(new CreativeModeTab.ItemDisplayParameters(level.enabledFeatures(), false, level.registryAccess()));
+        require(tab.getDisplayItems().size() == 9, "creative tab size");
+        for (Item item : PocketBoxes.ITEMS.values()) {
+            require(tab.getDisplayItems().stream().anyMatch(stack -> stack.is(item)), "missing tab entry " + item);
+        }
+    }
+
+    private static void returnPoints(ServerLevel outside, PocketWorker worker) {
+        ServerPlayer player = new ServerPlayer(outside.getServer(), outside,
+                new GameProfile(UUID.randomUUID(), "BoxTest"), ClientInformation.createDefault());
+        ReturnPoint.Access access = (ReturnPoint.Access) player;
+        Room room = new Room(3, Tier.IRON);
+        ReturnPoint point = new ReturnPoint(room.bounds(), outside.dimension(), new Vec3(0.21875, 71, -4.34375), 42, 15);
+        player.setServerLevel(worker.level());
+        access.pocketboxes$setReturnPoint(point);
+        CompoundTag saved = new CompoundTag();
+        player.addAdditionalSaveData(saved);
+        player.setServerLevel(outside);
+        require(access.pocketboxes$returnPoint() == null, "stale return point after changing dimensions");
+        player.readAdditionalSaveData(saved);
+        player.setServerLevel(worker.level());
+        require(point.equals(access.pocketboxes$returnPoint()), "return point lost on reconnect");
+        player.moveTo(room.origin().offset(2, 1, 2), 0, 0);
+        require(point.room().isInside(player.blockPosition()), "invalid room bounds");
+        require(!point.room().isInside(room.origin().east(10)), "room bounds extend past the shell");
+        player.setServerLevel(outside);
     }
 
     private static void recipes(ServerLevel level) {
@@ -185,6 +228,26 @@ public final class SmokeTest {
             require(level.getBlockState(p).is(PocketBoxes.hardWall) == wall, "invalid shell");
         }
         require(room.entrance(level) != null, "no entrance");
+        int mid = end / 2;
+        BlockPos center = origin.offset(mid, mid, mid);
+        for (Direction face : Direction.values()) {
+            int distance = face.getAxisDirection() == Direction.AxisDirection.POSITIVE ? mid : end - mid;
+            BlockPos wall = center.relative(face.getOpposite(), distance);
+            int joins = WallConnections.scan(level, wall, PocketBoxes.hardWall);
+            require(WallConnections.mask(joins, face) == 15, "seam in " + face + " surface");
+        }
+        int corner = WallConnections.scan(level, origin.offset(1, 0, 1), PocketBoxes.hardWall);
+        require(WallConnections.mask(corner, Direction.UP) == 6, "missing floor trim");
+        Block normal = PocketBoxes.BLOCKS.get("pocket_box_wall");
+        place(level, center, normal);
+        place(level, center.east(), normal);
+        int joins = WallConnections.scan(level, center, normal);
+        require(WallConnections.mask(joins, Direction.NORTH) == 8, "incorrect north face");
+        require(WallConnections.mask(joins, Direction.SOUTH) == 2, "incorrect south face");
+        place(level, center.east(), PocketBoxes.hardWall);
+        require(WallConnections.scan(level, center, normal) == 0, "different wall types joined");
+        level.removeBlock(center.east(), false);
+        level.removeBlock(center, false);
     }
 
     private static void place(ServerLevel level, BlockPos pos, Block block) {

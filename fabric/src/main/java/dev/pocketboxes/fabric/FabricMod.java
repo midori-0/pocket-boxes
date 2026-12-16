@@ -4,6 +4,7 @@ import dev.pocketboxes.PocketBoxes;
 import dev.pocketboxes.world.ExitCommand;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
+import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
 import net.fabricmc.fabric.api.itemgroup.v1.ItemGroupEvents;
 import net.fabricmc.fabric.api.transfer.v1.fluid.FluidStorage;
 import net.fabricmc.fabric.api.transfer.v1.item.ItemStorage;
@@ -23,6 +24,8 @@ public final class FabricMod implements ModInitializer {
         PocketBoxes.createTypes();
         Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, PocketBoxes.id("box"), PocketBoxes.boxType);
         Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, PocketBoxes.id("outlet"), PocketBoxes.outletType);
+        Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB, PocketBoxes.id("main"),
+                PocketBoxes.creativeTab(FabricItemGroup.builder()));
         ItemGroupEvents.modifyEntriesEvent(CreativeModeTabs.FUNCTIONAL_BLOCKS).register(
                 entries -> PocketBoxes.ITEMS.values().forEach(entries::accept));
         CommandRegistrationCallback.EVENT.register((dispatcher, registries, environment) -> ExitCommand.register(dispatcher));

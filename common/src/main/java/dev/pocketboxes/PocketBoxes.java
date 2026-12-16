@@ -9,9 +9,11 @@ import dev.pocketboxes.block.PortableBlock;
 import dev.pocketboxes.block.Tier;
 import dev.pocketboxes.transfer.Port;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -60,6 +62,13 @@ public final class PocketBoxes {
     public static void createItems() {
         BLOCKS.forEach((name, block) -> ITEMS.put(name, new BlockItem(block,
                 new Item.Properties().stacksTo(block instanceof PortableBlock ? 1 : 64))));
+    }
+
+    public static CreativeModeTab creativeTab(CreativeModeTab.Builder builder) {
+        return builder.title(Component.translatable("itemGroup.pocketboxes"))
+                .icon(() -> ITEMS.get("diamond_pocket_box").getDefaultInstance())
+                .displayItems((parameters, output) -> ITEMS.values().forEach(output::accept))
+                .build();
     }
 
     public static void createTypes() {

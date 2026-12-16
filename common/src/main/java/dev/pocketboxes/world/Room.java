@@ -9,6 +9,7 @@ import net.minecraft.server.level.TicketType;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.levelgen.structure.BoundingBox;
 
 import java.util.Comparator;
 
@@ -40,6 +41,11 @@ public final class Room {
     public int id() { return id; }
     public Tier tier() { return tier; }
     public BlockPos origin() { return origin; }
+
+    public BoundingBox bounds() {
+        int end = tier.size + 1;
+        return BoundingBox.fromCorners(origin, origin.offset(end, end, end));
+    }
 
     public static int at(BlockPos pos) {
         int x = Math.floorDiv(pos.getX(), STEP);

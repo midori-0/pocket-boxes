@@ -5,7 +5,7 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "ChunkOwner", "DisconnectMixin", "LevelOwner", "LevelTimeMixin", "PacketMixin", "PlayerListMixin",
-    "PlayerTickMixin", "ServerMixin", "TorchMixin", "WireMixin", "WorldRandom"
+    "PlayerTickMixin", "ReturnPointMixin", "ServerMixin", "TorchMixin", "WireMixin", "WorldRandom"
   ],
   "injectors": { "defaultRequire": 1 }
 }

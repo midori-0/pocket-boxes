@@ -5,7 +5,10 @@
   "name": "Pocket Boxes",
   "description": "Build inside a block and send items, fluids and energy back through its faces.",
   "environment": "*",
-  "entrypoints": { "main": ["dev.pocketboxes.fabric.FabricMod"] },
+  "entrypoints": {
+    "main": ["dev.pocketboxes.fabric.FabricMod"],
+    "client": ["dev.pocketboxes.fabric.FabricClient"]
+  },
   "mixins": ["pocketboxes.mixins.json"],
   "contact": { "sources": "https://github.com/midori-0/pocket-boxes" },
   "depends": {

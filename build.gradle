@@ -24,7 +24,7 @@ subprojects {
     }
 }
 
-// Only the explicit smoke profile includes the dedicated-server test fixture.
+// Only the explicit smoke profile includes the client and server fixtures.
 if (providers.gradleProperty('smoke').isPresent()) {
     subprojects {
         sourceSets.main.java {
@@ -32,9 +32,11 @@ if (providers.gradleProperty('smoke').isPresent()) {
             srcDir 'src/smoke/java'
         }
         processResources {
-            inputs.property 'smoke', true
+            def clientMixin = 'ClientSmokeMixin'
+            def serverMixin = 'SmokeMixin'
+            inputs.property 'smokeMixins', [clientMixin, serverMixin]
             filesMatching('pocketboxes.mixins.json') {
-                filter { line -> line.replace('"WorldRandom"', '"WorldRandom", "SmokeMixin"') }
+                filter { line -> line.replace('"mixins": [', "\"client\": [\"$clientMixin\"], \"mixins\": [\"$serverMixin\",") }
             }
         }
     }

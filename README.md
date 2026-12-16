@@ -15,9 +15,19 @@ Build a workshop inside a single block. Put a smelter in an Iron Pocket Box, run
 
 Surround an iron ingot with eight cobblestone blocks to make **eight Pocket Box Walls**. Mix and match any stones in the `#c:cobblestones` item tag, including cobblestone and cobbled deepslate. Surround the material block for your tier with those eight walls to craft a box.
 
-Place the box and right-click it to step inside. The glowing **Hard Pocket Box Walls** around the room are unbreakable in survival. The walls you craft are ordinary building blocks and give off no light.
+In Creative, look for the **Pocket Boxes** tab with the Diamond Pocket Box icon. It holds all four boxes, both walls, and the three outlets.
 
-Right-click a hard wall with an empty main hand to leave. If every wall is covered, use `/pocketboxes exit`. Leave two air blocks above a solid floor somewhere inside so you can get back in. If someone picks up the box while you're inside, the exit takes you to world spawn until the box is placed again.
+## Step inside
+
+Right-click a box to enter. Leave two air blocks above a solid floor so you have somewhere to stand next time. The glowing **Hard Pocket Box Walls** around the room are unbreakable in survival. Crafted **Pocket Box Walls** are breakable and give off no light. Matching walls join into a single panel with trim along the edges.
+
+<p align="center">
+  <img src="docs/connected-walls.png" width="480" alt="Connected Hard Pocket Box Walls on the left and Pocket Box Walls on the right">
+</p>
+
+Right-click a hard wall with an empty main hand to leave, or use `/pocketboxes exit`. You return to the exact spot where you clicked the box, facing the same way. Each visitor keeps their own spot, even if they disconnect inside or someone moves the box.
+
+If the spot is blocked, the box looks for a clear space nearby, then falls back to world spawn. Leaving the room another way, such as by teleporting out, clears your saved spot.
 
 ## Send resources outside
 
