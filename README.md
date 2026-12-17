@@ -22,7 +22,7 @@ In Creative, look for the **Pocket Boxes** tab with the Diamond Pocket Box icon.
 Right-click a box to enter. Leave two air blocks above a solid floor so you have somewhere to stand next time. The glowing **Hard Pocket Box Walls** around the room are unbreakable in survival. Crafted **Pocket Box Walls** are breakable and give off no light. Matching walls join into a single panel with trim along the edges.
 
 <p align="center">
-  <img src="docs/connected-walls.png" width="480" alt="Connected Hard Pocket Box Walls on the left and Pocket Box Walls on the right">
+  <img src="docs/connected-walls.png" width="616" alt="Hard Pocket Box Walls on the left and Pocket Box Walls on the right, each shown alone and as a four-by-four panel">
 </p>
 
 Right-click a hard wall with an empty main hand to leave, or use `/pocketboxes exit`. You return to the exact spot where you clicked the box, facing the same way. Each visitor keeps their own spot, even if they disconnect inside or someone moves the box.

@@ -15,7 +15,7 @@ The fixture checks the nine creative tab entries, return point persistence and c
 
 ## Client tests
 
-Run `./gradlew -Psmoke :fabric:runClient :neoforge:runClient` on a desktop. Each client loads the block atlas, checks the texture coordinates emitted for a surrounded wall on both wall models, prints `POCKET BOXES CLIENT PASS`, and closes. Omit `-Psmoke` to play.
+Run `./gradlew -Psmoke :fabric:runClient :neoforge:runClient` on a desktop. Each client checks both original wall textures and all 15 combinations of joined edges per wall, prints `POCKET BOXES CLIENT PASS`, and closes. Omit `-Psmoke` to play.
 
 ## Player checks
 

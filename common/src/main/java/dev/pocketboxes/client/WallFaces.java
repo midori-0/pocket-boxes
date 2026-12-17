@@ -28,17 +28,20 @@ public final class WallFaces {
     }
 
     public WallFaces(ModelResourceLocation model, Function<Material, TextureAtlasSprite> textures) {
-        Material sheet = new Material(InventoryMenu.BLOCK_ATLAS, model.id().withPath(
-                name -> "block/" + name + "_connected"));
-        TextureAtlasSprite sprite = textures.apply(sheet);
+        var path = model.id().withPrefix("block/");
+        TextureAtlasSprite original = textures.apply(new Material(InventoryMenu.BLOCK_ATLAS, path));
+        TextureAtlasSprite joined = textures.apply(new Material(InventoryMenu.BLOCK_ATLAS, path.withSuffix("_connected")));
         FaceBakery bakery = new FaceBakery();
         Vector3f min = new Vector3f();
         Vector3f max = new Vector3f(16);
         for (Direction face : Direction.values()) {
             for (int mask = 0; mask < 16; mask++) {
-                int u = (mask % 4) * 4;
-                int v = (mask / 4) * 4;
-                BlockFaceUV uv = new BlockFaceUV(new float[]{u, v, u + 4, v + 4}, 0);
+                // An isolated face always uses the full, original block texture.
+                TextureAtlasSprite sprite = mask == 0 ? original : joined;
+                int size = mask == 0 ? 16 : 4;
+                int u = (mask % 4) * size;
+                int v = (mask / 4) * size;
+                BlockFaceUV uv = new BlockFaceUV(new float[]{u, v, u + size, v + size}, 0);
                 BlockElementFace element = new BlockElementFace(face, -1, "#all", uv);
                 faces.add(List.of(bakery.bakeQuad(min, max, element, sprite, face, BlockModelRotation.X0_Y0, null, true)));
             }
