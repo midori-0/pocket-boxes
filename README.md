@@ -1,57 +1,82 @@
 <p align="center">
-  <img src="docs/pocket-boxes.png" width="570" alt="Pocket Boxes">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/pocket-boxes-dark.png">
+    <source media="(prefers-color-scheme: light)" srcset="docs/pocket-boxes-light.png">
+    <img src="docs/pocket-boxes-light.png" width="600" alt="Pocket Boxes">
+  </picture>
 </p>
 
-Build a workshop inside a single block. Put a smelter in an Iron Pocket Box, run its output into an Item Outlet, and collect the ingots in a chest beside the box. Pick up the box and the whole workshop moves with it.
+Pocket Boxes is a Minecraft 1.21.1 mod for Fabric and NeoForge that puts portable interior rooms inside single blocks. Build contraptions inside a box, move the block without losing its contents, and push items, fluids, and energy out through its exterior faces.
 
-## Choose a room
+## Requirements
 
-| Pocket Box | Usable space | Crafting center |
+Install the matching jar on both the client and the server.
+
+| Loader | Requirements |
+| --- | --- |
+| **Minecraft** | Java Edition 1.21.1 (Java 21) |
+| **Fabric** | Fabric Loader 0.16.14+, Fabric API for 1.21.1 (Team Reborn Energy 4.1.0 is bundled) |
+| **NeoForge** | NeoForge 21.1.172+ (`[21.1.172, 21.2)`) |
+
+## Pocket Boxes and Crafting
+
+| Tier | Usable Interior | Center Block |
 | --- | --- | --- |
-| Iron | 3 × 3 × 3 | Block of Iron |
-| Gold | 6 × 6 × 6 | Block of Gold |
-| Diamond | 12 × 12 × 12 | Block of Diamond |
-| Netherite | 24 × 24 × 24 | Block of Netherite |
+| Iron Pocket Box | 3 × 3 × 3 | Block of Iron |
+| Gold Pocket Box | 6 × 6 × 6 | Block of Gold |
+| Diamond Pocket Box | 12 × 12 × 12 | Block of Diamond |
+| Netherite Pocket Box | 24 × 24 × 24 | Block of Netherite |
 
-Surround an iron ingot with eight cobblestone blocks to make **eight Pocket Box Walls**. Mix and match any stones in the `#c:cobblestones` item tag, including cobblestone and cobbled deepslate. Surround the material block for your tier with those eight walls to craft a box.
+Craft **Pocket Box Walls** first, then surround the tier's storage block with eight walls to make a box. Mining and relocating a Pocket Box preserves its bound room and contents. Pocket Boxes cannot be placed inside the pocket dimension.
 
-In Creative, look for the **Pocket Boxes** tab with the Diamond Pocket Box icon. It holds all four boxes, both walls, and the three outlets.
+```text
+Pocket Box Wall (×8)       Pocket Box (×1)            Resource Outlet (×1)
+[ C ] [ C ] [ C ]          [ W ] [ W ] [ W ]          [   ] [ I ] [   ]
+[ C ] [ I ] [ C ]          [ W ] [ B ] [ W ]          [ W ] [ X ] [ W ]
+[ C ] [ C ] [ C ]          [ W ] [ W ] [ W ]          [   ] [ I ] [   ]
 
-## Step inside
+C = #c:cobblestones (cobblestone, cobbled deepslate, etc.)
+I = Iron Ingot   W = Pocket Box Wall   B = Tier Block   X = Outlet Center
+```
 
-Right-click a box to enter. Leave two air blocks above a solid floor so you have somewhere to stand next time. The glowing **Hard Pocket Box Walls** around the room are unbreakable in survival. Crafted **Pocket Box Walls** are breakable and give off no light. Matching walls join into a single panel with trim along the edges.
+In Creative mode, all four boxes, both wall types, and all three outlets appear under the **Pocket Boxes** tab (Diamond Pocket Box icon) as well as Functional Blocks.
+
+## Walls and Navigation
+
+Rooms are bounded by **Hard Pocket Box Walls**, which emit light and cannot be broken in survival (including by the Wither or Ender Dragon). Crafted **Pocket Box Walls** are breakable with a pickaxe and emit no light. Adjacent walls of the same type connect into continuous trimmed panels across block faces and chunk boundaries.
 
 <p align="center">
-  <img src="docs/connected-walls.png" width="616" alt="Hard Pocket Box Walls on the left and Pocket Box Walls on the right, each shown alone and as a four-by-four panel">
+  <img src="docs/connected-walls.png" width="616" alt="Hard Pocket Box Walls on the left and Pocket Box Walls on the right, shown individually and as 4x4 connected panels">
 </p>
 
-Right-click a hard wall with an empty main hand to leave, or use `/pocketboxes exit`. You return to the exact spot where you clicked the box, facing the same way. Each visitor keeps their own spot, even if they disconnect inside or someone moves the box.
+- **Enter**: Right-click a placed Pocket Box. Keep two blocks of air above a solid floor inside so visitors have space to stand.
+- **Exit**: Right-click any Hard Pocket Box Wall with an empty main hand, or run `/pocketboxes exit`.
+- **Return points**: Each player's entry coordinates and facing direction are stored individually and survive disconnects or moving the box. If the saved spot is obstructed, the mod searches nearby clear space before falling back to world spawn. Leaving the pocket dimension by another method (such as teleporting out) clears the saved return point.
 
-If the spot is blocked, the box looks for a clear space nearby, then falls back to world spawn. Leaving the room another way, such as by teleporting out, clears your saved spot.
+## Resource Outlets
 
-## Send resources outside
+Place an outlet inside a room against a Hard Pocket Box Wall (wall, floor, or ceiling) and feed resources into it from the interior. Right-click an outlet to cycle which exterior face of the Pocket Box it outputs from (`north`, `east`, `south`, `west`, `up`, `down`; defaults to `north`). Sneak while placing pipes or hoppers directly against an outlet.
 
-Place an outlet against a hard wall, floor, or ceiling. Feed it from inside the room. Right-click to cycle the **outside face** through north, east, south, west, up, and down. New outlets start on north. Sneak while placing a pipe or hopper against an outlet.
-
-| Outlet | Center ingredient | Connect outside | Buffer |
+| Outlet | Center (`X`) | Exterior Target | Internal Buffer |
 | --- | --- | --- | --- |
-| Item | Hopper | Chest or item input | One stack |
-| Fluid | Bucket | Tank or fluid input | Eight buckets |
-| Energy | Block of Redstone | Battery or power input | 64,000 FE or E |
+| Item Outlet | Hopper | Chest or item handler | 1 stack |
+| Fluid Outlet | Bucket | Tank or fluid handler | 8 buckets |
+| Energy Outlet | Block of Redstone | Battery or energy receiver | 64,000 FE (NeoForge) / E (Fabric) |
 
-For each outlet, put the center ingredient between two Pocket Box Walls. Place an iron ingot directly above it and another below it. Leave the corners empty.
+Outlets push into the adjacent block on the selected exterior face. If the destination is missing or full, the outlet retains the remainder and retries automatically.
 
-The outlet pushes into the block touching the selected face. If the receiver is full or missing, the outlet keeps the remainder and retries. For example, set an Item Outlet to **Down** and put a chest directly under the Pocket Box.
+## Threaded Simulation
 
-## Installation
+All rooms live in a shared dimension (`pocketboxes:pockets`) ticked on a dedicated simulation thread. An opened room stays active while its exterior box is ticking or a player is inside. Heavy setups inside a pocket room can slow other pocket rooms without blocking Overworld ticks on every server tick.
 
-Use **Minecraft Java Edition 1.21.1** with Java 21. Install the matching Pocket Boxes jar on the client and the server.
+**Experimental**: Pocket rooms still share JVM and server resources, and saves, player logins, and dimension transfers coordinate with the main server thread. Mods that assume every `ServerLevel` ticks on the main server thread may misbehave. Back up existing worlds before installing Pocket Boxes and do not combine it with other dimension-threading mods.
 
-- **Fabric** requires Fabric Loader 0.16.14 or later and Fabric API for 1.21.1. Team Reborn Energy is included.
-- **NeoForge** requires 21.1.172 or later in the 21.1 series.
+## Building and Testing
 
-## How rooms run
+Requires a Java 21 JDK (`JAVA_HOME`).
 
-An opened room stays active while its exterior box is ticking or a player is inside. All rooms share one dimension with its own simulation thread. A slow machine can slow other rooms without forcing the Overworld to wait for each pocket tick.
+```bash
+./gradlew clean build
+```
 
-Threaded simulation is experimental. The worlds still share server resources, and saving, connecting players, and moving between dimensions require coordination. Mods that assume every world runs on the server thread may be incompatible. Back up an existing world before adding Pocket Boxes and avoid combining it with other dimension threading mods.
+Installable jars are written to `fabric/build/libs/` and `neoforge/build/libs/`. See [docs/testing.md](docs/testing.md) for the optional `-Psmoke` server and client test suite.
