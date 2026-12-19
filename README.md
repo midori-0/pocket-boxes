@@ -29,15 +29,9 @@ Install the matching jar on both the client and the server.
 
 Craft **Pocket Box Walls** first, then surround the tier's storage block with eight walls to make a box. Mining and relocating a Pocket Box preserves its bound room and contents. Pocket Boxes cannot be placed inside the pocket dimension.
 
-```text
-Pocket Box Wall (×8)       Pocket Box (×1)            Resource Outlet (×1)
-[ C ] [ C ] [ C ]          [ W ] [ W ] [ W ]          [   ] [ I ] [   ]
-[ C ] [ I ] [ C ]          [ W ] [ B ] [ W ]          [ W ] [ X ] [ W ]
-[ C ] [ C ] [ C ]          [ W ] [ W ] [ W ]          [   ] [ I ] [   ]
-
-C = #c:cobblestones (cobblestone, cobbled deepslate, etc.)
-I = Iron Ingot   W = Pocket Box Wall   B = Tier Block   X = Outlet Center
-```
+<p align="center">
+  <img src="docs/recipes-boxes.png" width="576" alt="Crafting recipes for Pocket Box Wall and Iron, Gold, Diamond, and Netherite Pocket Boxes">
+</p>
 
 In Creative mode, all four boxes, both wall types, and all three outlets appear under the **Pocket Boxes** tab (Diamond Pocket Box icon) as well as Functional Blocks.
 
@@ -57,11 +51,15 @@ Rooms are bounded by **Hard Pocket Box Walls**, which emit light and cannot be b
 
 Place an outlet inside a room against a Hard Pocket Box Wall (wall, floor, or ceiling) and feed resources into it from the interior. Right-click an outlet to cycle which exterior face of the Pocket Box it outputs from (`north`, `east`, `south`, `west`, `up`, `down`; defaults to `north`). Sneak while placing pipes or hoppers directly against an outlet.
 
-| Outlet | Center (`X`) | Exterior Target | Internal Buffer |
+| Outlet | Center Ingredient | Exterior Target | Internal Buffer |
 | --- | --- | --- | --- |
 | Item Outlet | Hopper | Chest or item handler | 1 stack |
 | Fluid Outlet | Bucket | Tank or fluid handler | 8 buckets |
 | Energy Outlet | Block of Redstone | Battery or energy receiver | 64,000 FE (NeoForge) / E (Fabric) |
+
+<p align="center">
+  <img src="docs/recipes-outlets.png" width="860" alt="Crafting recipes for Item Outlet, Fluid Outlet, and Energy Outlet">
+</p>
 
 Outlets push into the adjacent block on the selected exterior face. If the destination is missing or full, the outlet retains the remainder and retries automatically.
 
